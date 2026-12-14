@@ -22,7 +22,7 @@ button{padding:5px;background:none;border:none}
 nav{font-size:14px;font-weight:bold}
 header{padding:60px 0;justify-content:space-between}
 header>div{width:52%;min-width:0}
-.art{width:42%;color:var(--blue);background:radial-gradient(var(--line) .9px,transparent 1px) center/17px 17px}
+
 small,.num,time,aside{font:13px/1.5 monospace}
 small{text-transform:uppercase;letter-spacing:1px}
 h1,h2,h3{line-height:1.04;letter-spacing:-.055em;margin:0}
@@ -53,7 +53,7 @@ footer{justify-content:space-between}
 @media(max-width:800px){
 nav{gap:8px;font-size:13px}.logo{font-size:21px}.logo b{display:none}nav .mid,aside{display:none}
 header{flex-direction:column;padding:38px 0 16px}
-header>div{width:100%}.art{width:min(84%,330px)}
+header>div{width:100%}
 h1{font-size:13.6vw}header p{font-size:16px}
 .btn{padding:11px 13px;font-size:14px}
 .info,.job{grid-template-columns:1fr;gap:14px;padding-left:0}
@@ -102,7 +102,7 @@ header small b{margin-right:6px}
 h1{font-weight:700;letter-spacing:-.069em;line-height:.98}
 h1 b{font-weight:inherit}
 header p{max-width:44ch}
-.art{background:none;width:45%;min-width:0;overflow:visible;filter:drop-shadow(0 23px 23px #28248938)}
+
 .btn{font-weight:600;padding:13px 23px}
 .primary,.btn:hover{background:linear-gradient(#3479ff,#0751d7);border-color:#ffffff60;color:white}
 .primary:hover{background:#0847bc}
@@ -115,7 +115,7 @@ summary:hover:after{background:var(--blue);color:var(--paper)}
  nav button{width:36px;height:36px}
  header{padding:52px 0 0;gap:12px}
  header:before{background:radial-gradient(ellipse 60% 29% at 45% 76%,var(--glow),transparent),radial-gradient(ellipse 52% 36% at 12% 74%,var(--lilac),transparent),radial-gradient(ellipse 57% 48% at 95% 58%,var(--sky),transparent),radial-gradient(ellipse 79% 27% at 30% 4%,var(--sky),transparent);mask-image:linear-gradient(black 80%,transparent)}
- .art{width:min(90%,360px)}
+ 
  .btn{padding:12px 16px}
  h1{font-size:min(15vw,88px)}
  summary:after{width:30px;height:30px}
@@ -125,9 +125,9 @@ summary:hover:after{background:var(--blue);color:var(--paper)}
  html{scroll-behavior:smooth}
  .btn,nav button,summary:after{transition:transform .22s ease}
  .btn:active,nav button:active{transform:scale(.95)}
- .plate{transition:transform .55s cubic-bezier(.2,.75,.25,1)}
- .art:hover .upper{transform:translateY(-15px)}
- .art:hover .lower{transform:translateY(15px)}
+ 
+ 
+ 
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  nav,.btn:not(.primary),summary:after{background:var(--paper);color:var(--ink)}
@@ -136,6 +136,30 @@ summary:hover:after{background:var(--blue);color:var(--paper)}
  nav,.btn:not(.primary),summary:after{background:var(--paper);color:var(--ink);backdrop-filter:none;border-color:currentColor}
  header:before{display:none}
 }
+
+.profile{width:min(40%,420px);margin:0 5% 0 0;container-type:inline-size}
+.identity,.badge{
+ background:linear-gradient(135deg,#ffffff42,transparent 65%),var(--glass);
+ border:1px solid var(--rim);box-shadow:inset 0 1px 1px #ffffff40,0 18px 52px var(--shade);
+ -webkit-backdrop-filter:blur(22px) saturate(135%);backdrop-filter:blur(22px) saturate(135%)
+}
+.identity{position:relative;border-radius:10cqw;padding:5.3cqw}
+.serial,.focus,.role{font-size:max(10px,2.4cqw);letter-spacing:.12em;color:var(--dim);font-weight:500}
+.serial{display:flex;justify-content:space-between;align-items:center}
+.orbit{width:50cqw;aspect-ratio:1;margin:14cqw auto 9cqw;position:relative;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center}
+.orbit img{width:82%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:1px solid var(--rim)}
+.orbit:before,.orbit:after{position:absolute;content:"";width:2cqw;height:2cqw;border-radius:50%;background:#56e4fc;top:13.65%;right:13.65%;box-shadow:0 0 10px #64ecff99}
+.orbit:after{background:#cf75fb;inset:auto auto 13.65% 13.65%;box-shadow:0 0 10px #da6ffa99}
+.role{color:#005e87;font-weight:750}
+.dark .role{color:#75eaff}
+.name{font-weight:700;line-height:1.04;letter-spacing:-.05em;font-size:7.7cqw;margin:2cqw 0 3cqw}
+.stack{color:var(--dim);font-size:max(12px,3.1cqw);text-wrap:balance}
+.focus{margin-top:8.5cqw;letter-spacing:.09em}
+.badge{position:absolute;padding:2.25cqw 3.4cqw;font-size:max(10px,2.65cqw);font-weight:700;border-radius:3.8cqw;box-shadow:inset 0 1px 2px #ffffff40,0 6px 22px var(--shade)}
+.api{right:-12%;top:13%}.sql{left:-13%;top:76%}.ci{right:-4%;bottom:2%}
+@container (max-width:360px){.sql{top:48%}}
+@media(max-width:800px){.profile{width:min(86%,400px);margin:30px 0 15px}.sql{top:48%;left:-10%}.api{right:-10%}.ci{right:-5%}.focus{max-width:86%}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.identity,.badge{background:var(--paper);backdrop-filter:none}}
 </style>
 </head>
 <body id="top">
@@ -147,56 +171,21 @@ summary:hover:after{background:var(--blue);color:var(--paper)}
 <h1>Full Stack<br><b>Developer.</b></h1>
 <p><span lang="en">I’m Djatu Hamidan Ardiwinanto. I build APIs, sales systems and database tools with PHP, Laravel and MySQL.</span><span lang="id">Saya Djatu Hamidan Ardiwinanto. Saya membangun API, sistem penjualan, dan alat bantu pengelolaan data dengan PHP, Laravel, dan MySQL.</span></p>
 <div class="actions"><a class="btn primary" href="#work"><span lang="en">Explore projects</span><span lang="id">Lihat proyek</span> ↓</a><a class="btn" href="https://storage.danardi.my.id/cv/Djatu_Hamidan_Ardiwinanto_CV_ATS.pdf" target="_blank" rel="noreferrer">CV (PDF) ↗</a></div></div>
-<svg class="art" viewBox="0 0 460 430" aria-hidden="true">
-<defs>
- <linearGradient id="edge" x2=".95" y2=".18">
- <stop stop-color="#fff"/><stop offset=".05" stop-color="#9abaff"/><stop offset=".33" stop-color="#4041c9"/><stop offset=".49" stop-color="#aacfff"/><stop offset=".51" stop-color="white"/><stop offset=".65" stop-color="#607af9"/><stop offset=".93" stop-color="#353ebd"/><stop offset="1" stop-color="#b2ffff"/>
- </linearGradient>
- <linearGradient id="shine" x2=".78" y2="1">
- <stop stop-color="white"/><stop offset=".34" stop-color="#ffffff25"/><stop offset=".58" stop-color="#fff"/><stop offset=".8" stop-color="#ffffff44"/><stop offset="1" stop-color="#fff"/>
- </linearGradient>
- <path id="slab" d="M-177 -15 -31 -87 Q0 -102 31 -87L177 -15 Q205 0 177 15L31 87Q0 102 -31 87L-177 15Q-205 0 -177 -15Z"/>
- <linearGradient id="face0" x2=".85" y2=".9">
- <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#244cdb" stop-opacity=".78"/><stop offset=".7" stop-color="#244cdb" stop-opacity=".96"/><stop offset="1" stop-color="#bcfaff" stop-opacity=".8"/></linearGradient>
-<linearGradient id="face1" x2=".85" y2=".9">
- <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#7849dc" stop-opacity=".78"/><stop offset=".7" stop-color="#7849dc" stop-opacity=".96"/><stop offset="1" stop-color="#bcfaff" stop-opacity=".8"/></linearGradient>
-<linearGradient id="face2" x2=".85" y2=".9">
- <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#057fd7" stop-opacity=".78"/><stop offset=".7" stop-color="#057fd7" stop-opacity=".96"/><stop offset="1" stop-color="#bcfaff" stop-opacity=".8"/></linearGradient>
-</defs>
-<g transform="translate(230 300)">
- <g class="plate lower">
- <use href="#slab" y="19" fill="url(#edge)" stroke="#fff" stroke-opacity=".8"/>
- <path fill="url(#edge)" d="M-191 0h382v20Q191 26 177 34L31 106Q0 121 -31 106L-177 34Q-191 26 -191 20Z"/>
- <use href="#slab" y="15" stroke="url(#shine)" fill="none" stroke-width="2"/>
- <use href="#slab" fill="url(#face0)" stroke="url(#shine)" stroke-width="3"/>
- <use href="#slab" transform="scale(.96)" fill="none" stroke="#fff" stroke-opacity=".35"/>
- <g transform="matrix(1 .5 -1 .5 0 0)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
- <circle r="42"/><circle r="20"/></g>
- <g fill="#fff"><circle cx="-150" cy="37" r="3"/><circle cx="-139" cy="42.5" r="3"/><circle cx="-128" cy="48" r="3"/></g>
- </g></g>
-<g transform="translate(230 209)">
- <g class="plate middle">
- <use href="#slab" y="19" fill="url(#edge)" stroke="#fff" stroke-opacity=".8"/>
- <path fill="url(#edge)" d="M-191 0h382v20Q191 26 177 34L31 106Q0 121 -31 106L-177 34Q-191 26 -191 20Z"/>
- <use href="#slab" y="15" stroke="url(#shine)" fill="none" stroke-width="2"/>
- <use href="#slab" fill="url(#face1)" stroke="url(#shine)" stroke-width="3"/>
- <use href="#slab" transform="scale(.96)" fill="none" stroke="#fff" stroke-opacity=".35"/>
- <g transform="matrix(1 .5 -1 .5 0 0)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
- <path d="M-35 31H35M-18 47H18"/></g>
- <g fill="#fff"><circle cx="-150" cy="37" r="3"/><circle cx="-139" cy="42.5" r="3"/><circle cx="-128" cy="48" r="3"/></g>
- </g></g>
-<g transform="translate(230 118)">
- <g class="plate upper">
- <use href="#slab" y="19" fill="url(#edge)" stroke="#fff" stroke-opacity=".8"/>
- <path fill="url(#edge)" d="M-191 0h382v20Q191 26 177 34L31 106Q0 121 -31 106L-177 34Q-191 26 -191 20Z"/>
- <use href="#slab" y="15" stroke="url(#shine)" fill="none" stroke-width="2"/>
- <use href="#slab" fill="url(#face2)" stroke="url(#shine)" stroke-width="3"/>
- <use href="#slab" transform="scale(.96)" fill="none" stroke="#fff" stroke-opacity=".35"/>
- <g transform="matrix(1 .5 -1 .5 0 0)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
- <path d="M-24 -23L-49 0 -24 23M24 -23L49 0 24 23M10 -36L-10 36"/></g>
- <g fill="#fff"><circle cx="-150" cy="37" r="3"/><circle cx="-139" cy="42.5" r="3"/><circle cx="-128" cy="48" r="3"/></g>
- </g></g>
-</svg>
+<div class="profile">
+ <div class="identity">
+  <div class="serial">PROFILE / 2026 <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 12V9M6 12V6M10 12V2" stroke="currentColor" stroke-width="2"/></svg></div>
+  <div class="orbit"><img src="../assets/me.jpg" width="170" height="170" alt="Djatu Hamidan Ardiwinanto" fetchpriority="high"></div>
+  <div>
+   <div class="role">FULL STACK DEVELOPER</div>
+   <div class="name">Djatu Hamidan<br>Ardiwinanto</div>
+   <div class="stack">CodeIgniter · Laravel · Django · MySQL · REST APIs</div>
+   <div class="focus">Backend-focused · Web systems</div>
+  </div>
+  <span class="badge api">{ REST API }</span>
+  <span class="badge sql">MySQL</span>
+  <span class="badge ci">CI3</span>
+ </div>
+</div>
 </header>
 <main><section id="work"><h2><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> <small>07</small></h2>
 <details data-key="custom-query-builder" open><summary><span class="num">01</span><strong>CustomQueryBuilder</strong><aside></aside></summary><div class="info"></div></details>
