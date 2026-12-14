@@ -21,11 +21,12 @@ const gridSize=26
 :root.light{color-scheme:light;--bg:#f3f2ea;--panel:#fcfbf5;--line:#a5a49c;--fg:#191d22;--muted:#535965;--accent:#296332;--blue:#135998;--gold:#924c16;--selected:#d9ead2}
 html[lang=en] [lang=id],html[lang=id] [lang=en]{display:none}
 html{scroll-padding-top:88px}
-body{max-width:1180px;margin:auto;padding:0 30px 25px;background:var(--bg);color:var(--fg);font:15px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{--gutter:30px;margin:0;padding-bottom:25px;background:var(--bg);color:var(--fg);font:15px/1.6 "SFMono-Regular",Consolas,"Liberation Mono",monospace}
 a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
 button{border:0;background:none;padding:0}
 nav,footer,.actions,summary,.status{display:flex;align-items:center;gap:16px}
-nav{position:sticky;top:0;z-index:3;padding:16px 0;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
+body>header,body>main,body>footer{width:calc(100% - 2 * var(--gutter));max-width:1120px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:3;padding:16px max(var(--gutter),calc(50% - 560px));background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
 .logo{color:var(--accent);margin-right:auto;font-weight:bold}
 @supports (backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px)){
  nav{
@@ -99,7 +100,7 @@ footer{justify-content:space-between}
  .job{grid-template-columns:1fr;gap:10px}
 }
 @media(max-width:650px){
- body{padding:0 14px 18px;font-size:14px}
+ body{--gutter:14px;padding-bottom:18px;font-size:14px}
  nav{gap:6px;font-size:13px;justify-content:space-between}
  .logo{margin-right:0}.logo span{display:none}
  .btn{padding:9px 10px}
