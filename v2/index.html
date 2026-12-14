@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Danar — Full Stack Developer</title>
+<script>
+const systemLight=matchMedia('(prefers-color-scheme: light)')
+document.documentElement.classList.toggle('light',systemLight.matches)
+const gridSize=26
+</script>
 <style>
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){clip-path:inset(100%)}
+::view-transition-group(root){animation-duration:0s}
+.theme-wave{position:fixed;inset:0;z-index:10;pointer-events:none}
+
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101114;--panel:#16181d;--line:#41434c;--fg:#edece5;--muted:#a9acb8;--accent:#b7f786;--blue:#8bcaff;--gold:#f7bf75;--selected:#263427}
 :root.light{color-scheme:light;--bg:#f3f2ea;--panel:#fcfbf5;--line:#a5a49c;--fg:#191d22;--muted:#535965;--accent:#296332;--blue:#135998;--gold:#924c16;--selected:#d9ead2}
@@ -245,11 +255,86 @@ function translate(l){render(l);refresh()}
 language.onclick=()=>translate(root.lang==='id'?'en':'id')
 translate(navigator.language.startsWith('id')?'id':'en')
 const theme=document.querySelector('#theme')
-theme.onclick=()=>{
- const light=root.classList.toggle('light')
+const quiet=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
+let manual=false, switching=false
+function applyTheme(light){
+ root.classList.toggle('light',light)
  theme.setAttribute('aria-pressed',light)
  theme.textContent=light?'☾':'☀'
+ document.dispatchEvent(new Event('palettechange'))
 }
+applyTheme(systemLight.matches)
+
+// Reveal a diamond made of whole cells aligned with the pointer grid.
+function gridMask(cx,cy,rows,radius){
+ const left=[],right=[]
+ for(let row=0;row<rows;row++){
+  const reach=radius-Math.abs(cy-row)
+  if(reach<0)continue
+  const top=row*gridSize,bottom=top+gridSize
+  const x=(cx-reach)*gridSize,end=(cx+reach+1)*gridSize
+  left.push(x+'px '+top+'px',x+'px '+bottom+'px')
+  right.push(end+'px '+top+'px',end+'px '+bottom+'px')
+ }
+ return 'polygon('+left.concat(right.reverse()).join(',')+')'
+}
+async function changeTheme(light){
+ if(switching)return
+ if(quiet.matches){applyTheme(light);return}
+ switching=true
+ const box=theme.getBoundingClientRect()
+ const cx=Math.floor((box.left+box.width/2)/gridSize)
+ const cy=Math.floor((box.top+box.height/2)/gridSize)
+ const rows=Math.ceil(innerHeight/gridSize)
+ const max=Math.max(cx,Math.ceil(innerWidth/gridSize)-1-cx)+Math.max(cy,rows-1-cy)
+ try{
+  if(document.startViewTransition){
+   const transition=document.startViewTransition(()=>applyTheme(light))
+   await transition.ready
+   const frames=Array.from({length:33},(_,i)=>({
+    clipPath:gridMask(cx,cy,rows,Math.round(max*i/32)),
+    easing:'steps(1,end)'
+   }))
+   const wave=root.animate(frames,{duration:550,fill:'forwards',pseudoElement:'::view-transition-new(root)'})
+   await transition.finished
+   wave.cancel()
+  }else{
+   // Older browsers use a short tiled wipe above the page.
+   const layer=document.createElement('div')
+   layer.className='theme-wave'
+   layer.style.background=light?'#f3f2ea':'#101114'
+   layer.setAttribute('aria-hidden','true')
+   document.body.append(layer)
+   try{
+    await new Promise(resolve=>{
+     const start=performance.now()
+     function draw(now){
+      const t=Math.min(1,Math.max(0,(now-start)/360))
+      layer.style.clipPath=gridMask(cx,cy,rows,Math.round(t*max))
+      if(t===1||quiet.matches)resolve()
+      else requestAnimationFrame(draw)
+     }
+     draw(start)
+    })
+    applyTheme(light)
+    await layer.animate([{opacity:1},{opacity:0}],150).finished
+   }finally{layer.remove()}
+  }
+ }catch{applyTheme(light)}
+ finally{
+  switching=false
+  if(!manual&&systemLight.matches!==light)applyTheme(systemLight.matches)
+ }
+}
+theme.onclick=()=>{
+ if(switching)return
+ const light=!root.classList.contains('light')
+ manual=light!==systemLight.matches
+ changeTheme(light)
+}
+systemLight.addEventListener('change',e=>{
+ if(!manual)changeTheme(e.matches)
+})
 document.addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.repeat)return
  if(['1','2','3'].includes(e.key)){
@@ -267,7 +352,7 @@ setInterval(tick,10000)
  const canvas=document.getElementById('grid-trail')
  const ctx=canvas.getContext('2d')
  const enabled=matchMedia('(prefers-reduced-motion:no-preference) and (forced-colors:none)')
- const size=26, lifetime=420
+ const size=gridSize, lifetime=420
  const trail=new Map()
  let current=null,frame=0,color,light,released=null
  function schedule(){
@@ -371,7 +456,7 @@ setInterval(tick,10000)
  for(const event of ['touchstart','touchmove','touchend','touchcancel']){
   window.addEventListener(event,touch,{passive:true})
  }
- document.getElementById('theme').addEventListener('click',palette)
+ document.addEventListener('palettechange',palette)
  setup()
 }
 </script></body></html>
