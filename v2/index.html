@@ -300,19 +300,24 @@ function gridMask(cx,cy,rows,radius){
  }
  return 'polygon('+left.concat(right.reverse()).join(',')+')'
 }
-// Stagger adjacent columns by up to two rows as the page rolls down.
-function downMask(progress){
+// Sample timing once per switch so the reveal and highlight stay aligned.
+function makeDownMask(rows){
  const cols=Math.ceil(innerWidth/gridSize)
- const rows=Math.ceil(innerHeight/gridSize)
- const step=Math.floor(progress*(rows+2))
- const points=['0 0']
- for(let col=0;col<cols;col++){
-  const delay=(col*7+Math.floor(col/4))%3
-  const y=Math.max(0,Math.min(rows,step-delay))*gridSize
-  points.push(col*gridSize+'px '+y+'px',(col+1)*gridSize+'px '+y+'px')
+ const timings=Array.from({length:cols},()=>({
+  start:Math.random()*.14,
+  duration:.54+Math.random()*.32
+ }))
+ const end=Math.max(...timings.map(t=>t.start+t.duration))
+ return progress=>{
+  const points=['0 0']
+  timings.forEach(({start,duration},col)=>{
+   const fraction=Math.max(0,Math.min(1,(progress*end-start)/duration))
+   const y=(progress>=1 ? rows : Math.floor(fraction*rows))*gridSize
+   points.push(col*gridSize+'px '+y+'px',(col+1)*gridSize+'px '+y+'px')
+  })
+  points.push(cols*gridSize+'px 0')
+  return 'polygon('+points.join(',')+')'
  }
- points.push(cols*gridSize+'px 0')
- return 'polygon('+points.join(',')+')'
 }
 function changeTheme(light){return gridTransition(()=>applyTheme(light),light)}
 async function gridTransition(update,light){
@@ -324,9 +329,9 @@ async function gridTransition(update,light){
  const cy=Math.floor((box.top+box.height/2)/gridSize)
  const rows=Math.ceil(innerHeight/gridSize)
  const max=Math.max(cx,Math.ceil(innerWidth/gridSize)-1-cx)+Math.max(cy,rows-1-cy)
- const mask=light===null ? downMask : t=>gridMask(cx,cy,rows,Math.round(t*max))
+ const mask=light===null ? makeDownMask(rows) : t=>gridMask(cx,cy,rows,Math.round(t*max))
  const duration=light===null ? 900 : 550
- const steps=light===null ? rows+2 : 32
+ const steps=light===null ? 54 : 32
  let sweep
  try{
   if(document.startViewTransition){
@@ -349,7 +354,7 @@ async function gridTransition(update,light){
    if(sweep){
     const band=frames.map((_,i)=>{
      const bottom=mask(i/steps).slice(8,-1).split(',').slice(1,-1)
-     const top=mask(Math.max(0,i-1)/steps).slice(8,-1).split(',').slice(1,-1).reverse()
+     const top=mask(Math.max(0,i-2)/steps).slice(8,-1).split(',').slice(1,-1).reverse()
      return {clipPath:'polygon('+bottom.concat(top).join(',')+')',easing:'steps(1,end)'}
     })
     root.animate(band,{duration,pseudoElement:'::view-transition-new(language-sweep)'})
