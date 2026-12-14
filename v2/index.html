@@ -97,9 +97,17 @@ footer{justify-content:space-between}
  .cursor{animation:blink 1.2s steps(1) infinite}
 }
 @keyframes blink{50%{opacity:0}}
+/* Mouse spotlight sits below all interactive content. */
+body{isolation:isolate}
+#grid-trail{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;display:none}
+@media (any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ #grid-trail{display:block}
+ section,.profile{background:color-mix(in srgb,var(--panel) 46%,transparent)}
+}
 </style>
 </head>
 <body id="top">
+<canvas id="grid-trail" aria-hidden="true"></canvas>
 <nav>
 <a class="logo" href="#top">~/<span>danar</span></a>
 <a href="#work"><kbd>[1]</kbd> <span lang="en">Projects</span><span lang="id">Proyek</span></a>
@@ -254,4 +262,93 @@ const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-dig
 function tick(){document.querySelector('#clock').textContent=clock.format(new Date())+' WIB'}
 tick()
 setInterval(tick,10000)
+</script><script>
+{
+ const canvas=document.getElementById('grid-trail')
+ const ctx=canvas.getContext('2d')
+ const enabled=matchMedia('(any-pointer:fine) and (prefers-reduced-motion:no-preference) and (forced-colors:none)')
+ const size=26, lifetime=420
+ const trail=new Map()
+ let current=null,frame=0,color,light
+ function schedule(){
+  if(!frame)frame=requestAnimationFrame(paint)
+ }
+ function paint(now){
+  frame=0
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  ctx.fillStyle=ctx.strokeStyle=color
+  if(current){
+   // Snap the highlight to the terminal grid.
+   for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){
+    const strength=Math.max(0,1-Math.hypot(x,y)/4.5)
+    if(!strength)continue
+    const left=(current.x+x)*size,top=(current.y+y)*size
+    ctx.globalAlpha=strength*(light ? .21 : .17)
+    ctx.strokeRect(left+.5,top+.5,size-1,size-1)
+    ctx.globalAlpha=strength*strength*(light ? .1 : .085)
+    ctx.fillRect(left+1,top+1,size-2,size-2)
+   }
+  }
+  function tile(point,alpha){
+   ctx.globalAlpha=alpha
+   ctx.fillRect(point.x*size+2,point.y*size+2,size-4,size-4)
+  }
+  for(const [key,point] of trail){
+   const fade=1-Math.max(0,now-point.time)/lifetime
+   if(fade<=0)trail.delete(key)
+   else tile(point,.18*fade*fade)
+  }
+  if(current)tile(current,.18)
+  if(trail.size)schedule()
+ }
+ function leave(){
+  if(!current)return
+  trail.set(current.key,{...current,time:performance.now()})
+  current=null
+  schedule()
+ }
+ function move(e){
+  if(e.pointerType!=='mouse'){leave();return}
+  const x=Math.floor(e.clientX/size),y=Math.floor(e.clientY/size)
+  const key=x+','+y
+  if(current?.key===key)return
+  if(current){
+   const dx=x-current.x,dy=y-current.y
+   const steps=Math.max(Math.abs(dx),Math.abs(dy))
+   const time=performance.now()
+   for(let i=1;i<steps&&steps<20;i++){
+    const tx=current.x+Math.round(dx*i/steps),ty=current.y+Math.round(dy*i/steps)
+    trail.set(tx+','+ty,{x:tx,y:ty,time})
+   }
+  }
+  leave()
+  trail.delete(key)
+  current={x,y,key}
+  schedule()
+ }
+ function palette(){
+  color=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+  light=document.documentElement.classList.contains('light')
+  if(current||trail.size)schedule()
+ }
+ function setup(){
+  cancelAnimationFrame(frame)
+  frame=0
+  current=null
+  trail.clear()
+  window.removeEventListener('pointermove',move)
+  canvas.width=enabled.matches?innerWidth:0
+  canvas.height=enabled.matches?innerHeight:0
+  if(enabled.matches&&ctx){
+   palette()
+   window.addEventListener('pointermove',move,{passive:true})
+  }
+ }
+ enabled.addEventListener('change',setup)
+ window.addEventListener('resize',setup)
+ window.addEventListener('blur',leave)
+ document.documentElement.addEventListener('pointerleave',leave)
+ document.getElementById('theme').addEventListener('click',palette)
+ setup()
+}
 </script></body></html>
