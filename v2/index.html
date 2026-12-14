@@ -198,12 +198,23 @@ summary:hover:after{background:var(--blue);color:var(--paper)}
 @media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
  .identity::before,.btn::before,nav button::before,nav a::before{display:none}
 }
+#lang span{display:inline-block;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ .lang-out :is(span[lang],details[open] .info){animation:copy-out 120ms ease-in forwards}
+ .lang-in :is(span[lang],details[open] .info){animation:copy-in 260ms ease-out}
+ .lang-out #lang span{animation:label-out 120ms ease-in forwards}
+ .lang-in #lang span{animation:label-in 320ms var(--spring)}
+}
+@keyframes copy-out{to{opacity:0}}
+@keyframes copy-in{from{opacity:0}}
+@keyframes label-out{to{opacity:0;transform:translateY(-6px) scale(.85)}}
+@keyframes label-in{from{opacity:0;transform:translateY(7px) scale(.85)}}
 </style>
 </head>
 <body id="top">
 <nav><a class="logo" href="#top"><b>&lt;/&gt;</b> Danar</a>
 <a href="#work"><span lang="en">Projects</span><span lang="id">Proyek</span></a><a class="mid" href="#experience"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a><a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
-<button id="lang" aria-label="Language / Bahasa">ID</button><button id="theme" aria-label="Dark mode / Mode gelap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3 7.7 7.7 0 0 0 21 13Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></nav>
+<button id="lang" aria-label="Language / Bahasa"><span>ID</span></button><button id="theme" aria-label="Dark mode / Mode gelap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3 7.7 7.7 0 0 0 21 13Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></nav>
 <header><div>
 <small><b>●</b> Surabaya, Indonesia</small>
 <h1>Full Stack<br><b>Developer.</b></h1>
@@ -294,7 +305,7 @@ const projects={
 const root=document.documentElement, language=document.querySelector('#lang')
 function render(l){
   root.lang=l
-  language.textContent=l==='en'?'ID':'EN'
+  language.querySelector('span').textContent=l==='en'?'ID':'EN'
   document.querySelectorAll('details').forEach(item=>{
     const p=projects[item.dataset.key][l]
     item.querySelector('aside').textContent=p.stack.split(', ').slice(0,2).join(' / ')
@@ -308,7 +319,7 @@ function render(l){
     item.querySelector('.info').replaceChildren(left,right)
   })
 }
-language.onclick=()=>render(language.textContent.toLowerCase())
+
 document.querySelector('#theme').onclick=function(){this.setAttribute('aria-pressed',root.classList.toggle('dark'))}
 render(navigator.language.startsWith('id')?'id':'en')
 
@@ -366,4 +377,28 @@ motionAllowed.addEventListener('change',e=>{
  glass?.abort()
  glass=e.matches?enableGlass():null
 })
+
+let requestedLanguage=root.lang
+let languageTimer
+function finishLanguageChange(){
+ clearTimeout(languageTimer)
+ root.classList.remove('lang-out','lang-in')
+ if(root.lang!==requestedLanguage)render(requestedLanguage)
+}
+language.onclick=()=>{
+ requestedLanguage=requestedLanguage==='en'?'id':'en'
+ if(!motionAllowed.matches || requestedLanguage===root.lang){
+  finishLanguageChange()
+  return
+ }
+ clearTimeout(languageTimer)
+ root.classList.remove('lang-in')
+ root.classList.add('lang-out')
+ languageTimer=setTimeout(()=>{
+  render(requestedLanguage)
+  root.classList.replace('lang-out','lang-in')
+  languageTimer=setTimeout(finishLanguageChange,340)
+ },120)
+}
+motionAllowed.addEventListener('change',finishLanguageChange)
 </script></body></html>
