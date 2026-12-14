@@ -21,7 +21,7 @@ button{padding:5px;background:none;border:none}
 .logo b{letter-spacing:-3px;margin-right:9px}
 nav{font-size:14px;font-weight:bold}
 header{padding:60px 0;justify-content:space-between}
-header>div{width:55%}
+header>div{width:52%;min-width:0}
 .art{width:42%;color:var(--blue);background:radial-gradient(var(--line) .9px,transparent 1px) center/17px 17px}
 small,.num,time,aside{font:13px/1.5 monospace}
 small{text-transform:uppercase;letter-spacing:1px}
@@ -60,36 +60,143 @@ h1{font-size:13.6vw}header p{font-size:16px}
 summary{gap:10px}section{padding:35px 0}
 footer{gap:14px}small{font-size:11px}
 }
+/* Floating navigation and controls */
+:root{
+ --paper:#f8f9fd;--ink:#10172c;--dim:#394660;--blue:#174ecb;--line:#17294c24;
+ --glass:rgba(255,255,255,.58);--rim:#ffffffed;--shade:#25367524;
+ --sky:#b0f0ff;--lilac:#c0b4ff;--peach:#ffd5ef;--glow:#7d9eff;
+}
+:root.dark{
+ color-scheme:dark;--paper:#0b0e19;--blue:#a6c8ff;--dim:#ced6eb;--line:#cadbff30;
+ --glass:rgba(24,31,53,.71);--rim:#ffffff46;--shade:#0005;
+ --sky:#045e82;--lilac:#4b358b;--peach:#622855;--glow:#2643a2;
+}
+html{scroll-padding-top:106px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;isolation:isolate}
+nav,.btn,summary:after{
+ background:linear-gradient(145deg,#ffffff30,transparent 44%,#ffffff14),var(--glass);
+ border:1px solid var(--rim);border-radius:100px;
+ box-shadow:inset 0 1px 1px var(--rim),inset 0 -1px 2px #ffffff38,0 6px 22px var(--shade),0 1px 3px #15254d0d;
+ -webkit-backdrop-filter:blur(22px) saturate(165%);backdrop-filter:blur(22px) saturate(165%);
+}
+nav{position:sticky;top:16px;margin:20px auto 0;z-index:5;padding:8px 12px 8px 24px;gap:6px;flex-wrap:nowrap}
+nav a:not(.logo),nav button{padding:10px 16px;border-radius:40px;white-space:nowrap}
+nav button{padding:0;width:42px;height:42px;flex:none;background:#899dcc1c}
+nav button:hover,nav a:not(.logo):hover{background:#8198da30;color:var(--ink)}
+.logo{font-family:inherit;letter-spacing:-1.3px}
+#theme{display:grid;place-items:center}
+#theme svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.dark .moon,html:not(.dark) .sun{display:none}
+header{position:relative;padding:clamp(62px,7vw,105px) 0;border:0}
+header:before{content:"";position:absolute;z-index:-1;inset:-120px calc(50% - 50vw) 0;pointer-events:none;
+ background:radial-gradient(ellipse 31% 55% at 77% 49%,var(--glow),transparent),
+ radial-gradient(ellipse 42% 59% at 93% 26%,var(--sky),transparent),
+ radial-gradient(ellipse 40% 52% at 64% 58%,var(--lilac),transparent),
+ radial-gradient(ellipse 32% 49% at 93% 63%,var(--peach),transparent),
+ radial-gradient(ellipse 53% 65% at 26% 18%,var(--sky),transparent);
+ mask-image:linear-gradient(black 72%,transparent)}
+html{overflow-x:clip}
+header small,aside,time,h2 small{font-family:inherit;font-weight:500;letter-spacing:0;text-transform:none}
+header small{font-size:15px}
+header small b{margin-right:6px}
+h1{font-weight:700;letter-spacing:-.069em;line-height:.98}
+h1 b{font-weight:inherit}
+header p{max-width:44ch}
+.art{background:none;width:45%;min-width:0;overflow:visible;filter:drop-shadow(0 23px 23px #28248938)}
+.btn{font-weight:600;padding:13px 23px}
+.primary,.btn:hover{background:linear-gradient(#3479ff,#0751d7);border-color:#ffffff60;color:white}
+.primary:hover{background:#0847bc}
+summary:after{display:grid;place-items:center;width:36px;height:36px;font-size:21px}
+summary:hover:after{background:var(--blue);color:var(--paper)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:800px){
+ nav{top:10px;margin-top:12px;padding:5px 6px 5px 15px;gap:3px}
+ nav a:not(.logo){padding:10px 7px}
+ nav button{width:36px;height:36px}
+ header{padding:52px 0 0;gap:12px}
+ header:before{background:radial-gradient(ellipse 60% 29% at 45% 76%,var(--glow),transparent),radial-gradient(ellipse 52% 36% at 12% 74%,var(--lilac),transparent),radial-gradient(ellipse 57% 48% at 95% 58%,var(--sky),transparent),radial-gradient(ellipse 79% 27% at 30% 4%,var(--sky),transparent);mask-image:linear-gradient(black 80%,transparent)}
+ .art{width:min(90%,360px)}
+ .btn{padding:12px 16px}
+ h1{font-size:min(15vw,88px)}
+ summary:after{width:30px;height:30px}
+}
+@media(max-width:380px){nav a[href="#contact"]{display:none}.btn{padding:11px 12px}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .btn,nav button,summary:after{transition:transform .22s ease}
+ .btn:active,nav button:active{transform:scale(.95)}
+ .plate{transition:transform .55s cubic-bezier(.2,.75,.25,1)}
+ .art:hover .upper{transform:translateY(-15px)}
+ .art:hover .lower{transform:translateY(15px)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ nav,.btn:not(.primary),summary:after{background:var(--paper);color:var(--ink)}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ nav,.btn:not(.primary),summary:after{background:var(--paper);color:var(--ink);backdrop-filter:none;border-color:currentColor}
+ header:before{display:none}
+}
 </style>
 </head>
 <body id="top">
 <nav><a class="logo" href="#top"><b>&lt;/&gt;</b> Danar</a>
 <a href="#work"><span lang="en">Projects</span><span lang="id">Proyek</span></a><a class="mid" href="#experience"><span lang="en">Experience</span><span lang="id">Pengalaman</span></a><a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
-<button id="lang" aria-label="Language / Bahasa">ID</button><button id="theme" aria-label="Dark mode / Mode gelap" aria-pressed="false">◐</button></nav>
+<button id="lang" aria-label="Language / Bahasa">ID</button><button id="theme" aria-label="Dark mode / Mode gelap" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3 7.7 7.7 0 0 0 21 13Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg></button></nav>
 <header><div>
 <small><b>●</b> Surabaya, Indonesia</small>
 <h1>Full Stack<br><b>Developer.</b></h1>
 <p><span lang="en">I’m Djatu Hamidan Ardiwinanto. I build APIs, sales systems and database tools with PHP, Laravel and MySQL.</span><span lang="id">Saya Djatu Hamidan Ardiwinanto. Saya membangun API, sistem penjualan, dan alat bantu pengelolaan data dengan PHP, Laravel, dan MySQL.</span></p>
 <div class="actions"><a class="btn primary" href="#work"><span lang="en">Explore projects</span><span lang="id">Lihat proyek</span> ↓</a><a class="btn" href="https://storage.danardi.my.id/cv/Djatu_Hamidan_Ardiwinanto_CV_ATS.pdf" target="_blank" rel="noreferrer">CV (PDF) ↗</a></div></div>
 <svg class="art" viewBox="0 0 460 430" aria-hidden="true">
-<g fill="none" stroke="currentColor" stroke-dasharray="4 5"><path d="M80 107V310M380 107V310M230 8V416M13 145L426 350M34 350L447 145"/></g>
-<g transform="translate(230 293)" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-<path fill="var(--paper)" d="M-150 0v27L0 102l150-75V0Z"/>
-<path fill="currentColor" d="M0 75v27l150-75V0Z"/>
-<path fill="var(--paper)" d="M0 -75L150 0 0 75 -150 0Z"/>
-<g transform="matrix(.9 .45 -.9 .45 0 0)" stroke="currentColor" fill="none" stroke-width="5"><circle r="52"/><circle r="29"/></g>
-<path d="M-130 22l9 4m6 3 9 4m6 3 9 4" stroke-width="5"/></g><g transform="translate(230 199)" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-<path fill="var(--paper)" d="M-150 0v27L0 102l150-75V0Z"/>
-<path fill="currentColor" d="M0 75v27l150-75V0Z"/>
-<path fill="var(--paper)" d="M0 -75L150 0 0 75 -150 0Z"/>
-<g transform="matrix(.9 .45 -.9 .45 0 0)" stroke="currentColor" fill="none" stroke-width="5"><rect x="-52" y="-42" width="104" height="84"/><path d="M-52 -15H52M-52 13H52M-16 -42V42"/></g>
-<path d="M-130 22l9 4m6 3 9 4m6 3 9 4" stroke-width="5"/></g><g transform="translate(230 105)" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
-<path fill="var(--paper)" d="M-150 0v27L0 102l150-75V0Z"/>
-<path fill="currentColor" d="M0 75v27l150-75V0Z"/>
-<path fill="currentColor" d="M0 -75L150 0 0 75 -150 0Z"/>
-<g transform="matrix(.9 .45 -.9 .45 0 0)" stroke="var(--paper)" fill="none" stroke-width="5"><path d="M-22 -22l-26 22 26 22M22 -22l26 22 -26 22M10 -35l-20 70"/></g>
-<path d="M-130 22l9 4m6 3 9 4m6 3 9 4" stroke-width="5"/></g>
-<g fill="currentColor" font-family="monospace" font-size="13"><text x="16" y="42">01 / API</text><text x="364" y="398">03 / SQL</text><text x="8" y="244">02 / ORM</text></g></svg>
+<defs>
+ <linearGradient id="edge" x2=".95" y2=".18">
+ <stop stop-color="#fff"/><stop offset=".05" stop-color="#9abaff"/><stop offset=".33" stop-color="#4041c9"/><stop offset=".49" stop-color="#aacfff"/><stop offset=".51" stop-color="white"/><stop offset=".65" stop-color="#607af9"/><stop offset=".93" stop-color="#353ebd"/><stop offset="1" stop-color="#b2ffff"/>
+ </linearGradient>
+ <linearGradient id="shine" x2=".78" y2="1">
+ <stop stop-color="white"/><stop offset=".34" stop-color="#ffffff25"/><stop offset=".58" stop-color="#fff"/><stop offset=".8" stop-color="#ffffff44"/><stop offset="1" stop-color="#fff"/>
+ </linearGradient>
+ <path id="slab" d="M-177 -15 -31 -87 Q0 -102 31 -87L177 -15 Q205 0 177 15L31 87Q0 102 -31 87L-177 15Q-205 0 -177 -15Z"/>
+ <linearGradient id="face0" x2=".85" y2=".9">
+ <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#244cdb" stop-opacity=".78"/><stop offset=".7" stop-color="#244cdb" stop-opacity=".96"/><stop offset="1" stop-color="#bcfaff" stop-opacity=".8"/></linearGradient>
+<linearGradient id="face1" x2=".85" y2=".9">
+ <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#7849dc" stop-opacity=".78"/><stop offset=".7" stop-color="#7849dc" stop-opacity=".96"/><stop offset="1" stop-color="#bcfaff" stop-opacity=".8"/></linearGradient>
+<linearGradient id="face2" x2=".85" y2=".9">
+ <stop stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#057fd7" stop-opacity=".78"/><stop offset=".7" stop-color="#057fd7" stop-opacity=".96"/><stop offset="1" stop-color="#bcfaff" stop-opacity=".8"/></linearGradient>
+</defs>
+<g transform="translate(230 300)">
+ <g class="plate lower">
+ <use href="#slab" y="19" fill="url(#edge)" stroke="#fff" stroke-opacity=".8"/>
+ <path fill="url(#edge)" d="M-191 0h382v20Q191 26 177 34L31 106Q0 121 -31 106L-177 34Q-191 26 -191 20Z"/>
+ <use href="#slab" y="15" stroke="url(#shine)" fill="none" stroke-width="2"/>
+ <use href="#slab" fill="url(#face0)" stroke="url(#shine)" stroke-width="3"/>
+ <use href="#slab" transform="scale(.96)" fill="none" stroke="#fff" stroke-opacity=".35"/>
+ <g transform="matrix(1 .5 -1 .5 0 0)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+ <circle r="42"/><circle r="20"/></g>
+ <g fill="#fff"><circle cx="-150" cy="37" r="3"/><circle cx="-139" cy="42.5" r="3"/><circle cx="-128" cy="48" r="3"/></g>
+ </g></g>
+<g transform="translate(230 209)">
+ <g class="plate middle">
+ <use href="#slab" y="19" fill="url(#edge)" stroke="#fff" stroke-opacity=".8"/>
+ <path fill="url(#edge)" d="M-191 0h382v20Q191 26 177 34L31 106Q0 121 -31 106L-177 34Q-191 26 -191 20Z"/>
+ <use href="#slab" y="15" stroke="url(#shine)" fill="none" stroke-width="2"/>
+ <use href="#slab" fill="url(#face1)" stroke="url(#shine)" stroke-width="3"/>
+ <use href="#slab" transform="scale(.96)" fill="none" stroke="#fff" stroke-opacity=".35"/>
+ <g transform="matrix(1 .5 -1 .5 0 0)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+ <path d="M-35 31H35M-18 47H18"/></g>
+ <g fill="#fff"><circle cx="-150" cy="37" r="3"/><circle cx="-139" cy="42.5" r="3"/><circle cx="-128" cy="48" r="3"/></g>
+ </g></g>
+<g transform="translate(230 118)">
+ <g class="plate upper">
+ <use href="#slab" y="19" fill="url(#edge)" stroke="#fff" stroke-opacity=".8"/>
+ <path fill="url(#edge)" d="M-191 0h382v20Q191 26 177 34L31 106Q0 121 -31 106L-177 34Q-191 26 -191 20Z"/>
+ <use href="#slab" y="15" stroke="url(#shine)" fill="none" stroke-width="2"/>
+ <use href="#slab" fill="url(#face2)" stroke="url(#shine)" stroke-width="3"/>
+ <use href="#slab" transform="scale(.96)" fill="none" stroke="#fff" stroke-opacity=".35"/>
+ <g transform="matrix(1 .5 -1 .5 0 0)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+ <path d="M-24 -23L-49 0 -24 23M24 -23L49 0 24 23M10 -36L-10 36"/></g>
+ <g fill="#fff"><circle cx="-150" cy="37" r="3"/><circle cx="-139" cy="42.5" r="3"/><circle cx="-128" cy="48" r="3"/></g>
+ </g></g>
+</svg>
 </header>
 <main><section id="work"><h2><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> <small>07</small></h2>
 <details data-key="custom-query-builder" open><summary><span class="num">01</span><strong>CustomQueryBuilder</strong><aside></aside></summary><div class="info"></div></details>
