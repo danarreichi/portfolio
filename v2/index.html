@@ -114,6 +114,14 @@ body{isolation:isolate}
  #grid-trail{display:block}
  section,.profile{background:color-mix(in srgb,var(--panel) 46%,transparent)}
 }
+.language-sweep{
+ position:fixed;inset:0;pointer-events:none;z-index:20;
+ view-transition-name:language-sweep;
+ background:linear-gradient(90deg,var(--bg) 1px,transparent 1px),linear-gradient(var(--bg) 1px,transparent 1px),var(--accent);
+ opacity:.16
+}
+::view-transition-new(language-sweep){animation:none;clip-path:inset(100%)}
+::view-transition-group(language-sweep){z-index:20}
 </style>
 </head>
 <body id="top">
@@ -252,7 +260,10 @@ files.forEach((file,i)=>{
 })
 wide.addEventListener('change',refresh)
 function translate(l){render(l);refresh()}
-language.onclick=()=>translate(root.lang==='id'?'en':'id')
+language.onclick=()=>{
+ const next=root.lang==='id'?'en':'id'
+ gridTransition(()=>translate(next),null)
+}
 translate(navigator.language.startsWith('id')?'id':'en')
 const theme=document.querySelector('#theme')
 const quiet=matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)')
@@ -278,31 +289,66 @@ function gridMask(cx,cy,rows,radius){
  }
  return 'polygon('+left.concat(right.reverse()).join(',')+')'
 }
-async function changeTheme(light){
+// Stagger adjacent columns by up to two rows as the page rolls down.
+function downMask(progress){
+ const cols=Math.ceil(innerWidth/gridSize)
+ const rows=Math.ceil(innerHeight/gridSize)
+ const step=Math.floor(progress*(rows+2))
+ const points=['0 0']
+ for(let col=0;col<cols;col++){
+  const delay=(col*7+Math.floor(col/4))%3
+  const y=Math.max(0,Math.min(rows,step-delay))*gridSize
+  points.push(col*gridSize+'px '+y+'px',(col+1)*gridSize+'px '+y+'px')
+ }
+ points.push(cols*gridSize+'px 0')
+ return 'polygon('+points.join(',')+')'
+}
+function changeTheme(light){return gridTransition(()=>applyTheme(light),light)}
+async function gridTransition(update,light){
  if(switching)return
- if(quiet.matches){applyTheme(light);return}
+ if(quiet.matches){update();return}
  switching=true
  const box=theme.getBoundingClientRect()
  const cx=Math.floor((box.left+box.width/2)/gridSize)
  const cy=Math.floor((box.top+box.height/2)/gridSize)
  const rows=Math.ceil(innerHeight/gridSize)
  const max=Math.max(cx,Math.ceil(innerWidth/gridSize)-1-cx)+Math.max(cy,rows-1-cy)
+ const mask=light===null ? downMask : t=>gridMask(cx,cy,rows,Math.round(t*max))
+ const steps=light===null ? rows+2 : 32
+ let sweep
  try{
   if(document.startViewTransition){
-   const transition=document.startViewTransition(()=>applyTheme(light))
+   const transition=document.startViewTransition(()=>{
+    update()
+    if(light===null){
+     sweep=document.createElement('div')
+     sweep.className='language-sweep'
+     sweep.style.backgroundSize=gridSize+'px '+gridSize+'px'
+     sweep.setAttribute('aria-hidden','true')
+     document.body.append(sweep)
+    }
+   })
    await transition.ready
-   const frames=Array.from({length:33},(_,i)=>({
-    clipPath:gridMask(cx,cy,rows,Math.round(max*i/32)),
+   const frames=Array.from({length:steps+1},(_,i)=>({
+    clipPath:mask(i/steps),
     easing:'steps(1,end)'
    }))
    const wave=root.animate(frames,{duration:550,fill:'forwards',pseudoElement:'::view-transition-new(root)'})
+   if(sweep){
+    const band=frames.map((_,i)=>{
+     const bottom=mask(i/steps).slice(8,-1).split(',').slice(1,-1)
+     const top=mask(Math.max(0,i-1)/steps).slice(8,-1).split(',').slice(1,-1).reverse()
+     return {clipPath:'polygon('+bottom.concat(top).join(',')+')',easing:'steps(1,end)'}
+    })
+    root.animate(band,{duration:550,pseudoElement:'::view-transition-new(language-sweep)'})
+   }
    await transition.finished
    wave.cancel()
   }else{
    // Older browsers use a short tiled wipe above the page.
    const layer=document.createElement('div')
    layer.className='theme-wave'
-   layer.style.background=light?'#f3f2ea':'#101114'
+   layer.style.background=light===null?'var(--panel)':light?'#f3f2ea':'#101114'
    layer.setAttribute('aria-hidden','true')
    document.body.append(layer)
    try{
@@ -310,20 +356,21 @@ async function changeTheme(light){
      const start=performance.now()
      function draw(now){
       const t=Math.min(1,Math.max(0,(now-start)/360))
-      layer.style.clipPath=gridMask(cx,cy,rows,Math.round(t*max))
+      layer.style.clipPath=mask(t)
       if(t===1||quiet.matches)resolve()
       else requestAnimationFrame(draw)
      }
      draw(start)
     })
-    applyTheme(light)
+    update()
     await layer.animate([{opacity:1},{opacity:0}],150).finished
    }finally{layer.remove()}
   }
- }catch{applyTheme(light)}
+ }catch{update()}
  finally{
+  sweep?.remove()
   switching=false
-  if(!manual&&systemLight.matches!==light)applyTheme(systemLight.matches)
+  if(!manual&&systemLight.matches!==root.classList.contains("light"))applyTheme(systemLight.matches)
  }
 }
 theme.onclick=()=>{
