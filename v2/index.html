@@ -280,13 +280,15 @@ setInterval(tick,10000)
   if(current){
    // Snap the highlight to the terminal grid.
    for(let x=-4;x<=4;x++)for(let y=-4;y<=4;y++){
-    const strength=Math.max(0,1-Math.hypot(x,y)/4.5)
+    const active=Math.abs(x)+Math.abs(y)<=1
+    const strength=active ? 1 : Math.max(0,1-Math.hypot(x,y)/4.5)
     if(!strength)continue
     const left=(current.x+x)*size,top=(current.y+y)*size
     ctx.globalAlpha=strength*(light ? .21 : .17)
     ctx.strokeRect(left+.5,top+.5,size-1,size-1)
     ctx.globalAlpha=strength*strength*(light ? .1 : .085)
     ctx.fillRect(left+1,top+1,size-2,size-2)
+    if(active)tile({x:current.x+x,y:current.y+y},.18)
    }
   }
   function tile(point,alpha){
@@ -296,9 +298,8 @@ setInterval(tick,10000)
   for(const [key,point] of trail){
    const fade=1-Math.max(0,now-point.time)/lifetime
    if(fade<=0)trail.delete(key)
-   else tile(point,.18*fade*fade)
+   else if(!current || Math.abs(point.x-current.x)+Math.abs(point.y-current.y)>1)tile(point,.18*fade*fade)
   }
-  if(current)tile(current,.18)
   if(trail.size)schedule()
  }
  function leave(){
