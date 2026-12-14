@@ -27,6 +27,16 @@ button{border:0;background:none;padding:0}
 nav,footer,.actions,summary,.status{display:flex;align-items:center;gap:16px}
 nav{position:sticky;top:0;z-index:3;padding:16px 0;background:var(--bg);border-bottom:1px solid var(--line);font-size:14px}
 .logo{color:var(--accent);margin-right:auto;font-weight:bold}
+@supports (backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px)){
+ nav{
+  background:color-mix(in srgb,var(--panel) 46%,transparent);
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px)
+ }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+ nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 nav a,nav button{padding:5px 3px}
 kbd,.num,time,aside,footer,.status{color:var(--muted);font:inherit;font-size:13px}
 kbd{color:var(--gold)}
