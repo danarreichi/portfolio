@@ -314,6 +314,7 @@ async function gridTransition(update,light){
  const rows=Math.ceil(innerHeight/gridSize)
  const max=Math.max(cx,Math.ceil(innerWidth/gridSize)-1-cx)+Math.max(cy,rows-1-cy)
  const mask=light===null ? downMask : t=>gridMask(cx,cy,rows,Math.round(t*max))
+ const duration=light===null ? 900 : 550
  const steps=light===null ? rows+2 : 32
  let sweep
  try{
@@ -333,14 +334,14 @@ async function gridTransition(update,light){
     clipPath:mask(i/steps),
     easing:'steps(1,end)'
    }))
-   const wave=root.animate(frames,{duration:550,fill:'forwards',pseudoElement:'::view-transition-new(root)'})
+   const wave=root.animate(frames,{duration,fill:'forwards',pseudoElement:'::view-transition-new(root)'})
    if(sweep){
     const band=frames.map((_,i)=>{
      const bottom=mask(i/steps).slice(8,-1).split(',').slice(1,-1)
      const top=mask(Math.max(0,i-1)/steps).slice(8,-1).split(',').slice(1,-1).reverse()
      return {clipPath:'polygon('+bottom.concat(top).join(',')+')',easing:'steps(1,end)'}
     })
-    root.animate(band,{duration:550,pseudoElement:'::view-transition-new(language-sweep)'})
+    root.animate(band,{duration,pseudoElement:'::view-transition-new(language-sweep)'})
    }
    await transition.finished
    wave.cancel()
@@ -355,7 +356,7 @@ async function gridTransition(update,light){
     await new Promise(resolve=>{
      const start=performance.now()
      function draw(now){
-      const t=Math.min(1,Math.max(0,(now-start)/360))
+      const t=Math.min(1,Math.max(0,(now-start)/(light===null ? duration-150 : 360)))
       layer.style.clipPath=mask(t)
       if(t===1||quiet.matches)resolve()
       else requestAnimationFrame(draw)
