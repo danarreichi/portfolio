@@ -133,6 +133,36 @@ body{isolation:isolate}
 }
 ::view-transition-new(language-sweep){animation:none;clip-path:inset(100%)}
 ::view-transition-group(language-sweep){z-index:20}
+
+/* Terminal selection feedback, scoped to the projects panel. */
+@media (prefers-reduced-motion:no-preference) and (forced-colors:none){
+ #work summary{position:relative;isolation:isolate}
+ #work [open] summary.picked::after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,var(--accent) 100%);
+  opacity:0;animation:row-scan 290ms steps(15,end)
+ }
+ #work [open] summary.picked::before{animation:terminal-prompt 270ms steps(2,end)}
+ #work .preview.reveal-project h3{
+  width:fit-content;animation:print-title 220ms steps(18,end) backwards
+ }
+ @media(max-width:959px){#work [open] summary.picked strong{animation:print-title 180ms steps(16,end) backwards}}
+ #work .reveal-project .info>div:first-child,
+ #work .reveal-project .info>div+div,
+ #work [open] .picked+.info>div{
+  animation:print-lines 190ms steps(7,end) 60ms backwards
+ }
+ #work .reveal-project .info>div+div,
+ #work [open] .picked+.info>div+div{animation-delay:135ms}
+}
+@keyframes row-scan{
+ from{transform-origin:left;transform:scaleX(.02);opacity:.38}
+ 70%{transform-origin:left;transform:scaleX(1);opacity:.2}
+ to{transform-origin:left;transform:scaleX(1);opacity:0}
+}
+@keyframes terminal-prompt{from{transform:translateX(-4px);color:var(--gold)}to{transform:translateX(0)}}
+@keyframes print-title{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes print-lines{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 </style>
 </head>
 <body id="top">
@@ -247,7 +277,8 @@ const wide=matchMedia('(min-width:960px)')
 const files=[...document.querySelectorAll('details')]
 const preview=document.querySelector('.preview')
 let selected=files[0]
-function refresh(){
+function refresh(animate=false){
+ preview.classList.toggle("reveal-project",animate===true)
  preview.replaceChildren()
  if(!wide.matches)return
  for(const file of files)file.open=file===selected
@@ -258,8 +289,14 @@ function refresh(){
 files.forEach((file,i)=>{
  const row=file.querySelector('summary')
  row.addEventListener('click',e=>{
+  if(wide.matches){
+   e.preventDefault()
+   if(selected===file&&file.open)return
+  }
   selected=file
-  if(wide.matches){e.preventDefault();refresh()}
+  for(const other of files)other.querySelector('summary').classList.remove('picked')
+  if(wide.matches||!file.open)row.classList.add('picked')
+  if(wide.matches)refresh(true)
  })
  row.addEventListener('keydown',e=>{
   if(!['ArrowUp','ArrowDown'].includes(e.key))return
@@ -270,7 +307,11 @@ files.forEach((file,i)=>{
  })
 })
 wide.addEventListener('change',refresh)
-function translate(l){render(l);refresh()}
+function translate(l){
+ for(const row of document.querySelectorAll('#work .picked'))row.classList.remove('picked')
+ render(l)
+ refresh()
+}
 language.onclick=()=>{
  const next=root.lang==='id'?'en':'id'
  gridTransition(()=>translate(next),null)
