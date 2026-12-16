@@ -143,17 +143,7 @@ body{isolation:isolate}
   opacity:0;animation:row-scan 290ms steps(15,end)
  }
  #work [open] summary.picked::before{animation:terminal-prompt 270ms steps(2,end)}
- #work .preview.reveal-project h3{
-  width:fit-content;animation:print-title 220ms steps(18,end) backwards
- }
- @media(max-width:959px){#work [open] summary.picked strong{animation:print-title 180ms steps(16,end) backwards}}
- #work .reveal-project .info>div:first-child,
- #work .reveal-project .info>div+div,
- #work [open] .picked+.info>div{
-  animation:print-lines 190ms steps(7,end) 60ms backwards
- }
- #work .reveal-project .info>div+div,
- #work [open] .picked+.info>div+div{animation-delay:135ms}
+
 }
 @keyframes row-scan{
  from{transform-origin:left;transform:scaleX(.02);opacity:.38}
@@ -161,8 +151,10 @@ body{isolation:isolate}
  to{transform-origin:left;transform:scaleX(1);opacity:0}
 }
 @keyframes terminal-prompt{from{transform:translateX(-4px);color:var(--gold)}to{transform:translateX(0)}}
-@keyframes print-title{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes print-lines{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+#work .untyped{visibility:hidden}
+#work .printing{pointer-events:none}
+#work .printing li.pending::marker{color:transparent}
+#work .typing-head{box-shadow:2px 0 var(--accent)}
 </style>
 </head>
 <body id="top">
@@ -276,27 +268,106 @@ function render(l){
 const wide=matchMedia('(min-width:960px)')
 const files=[...document.querySelectorAll('details')]
 const preview=document.querySelector('.preview')
-let selected=files[0]
-function refresh(animate=false){
- preview.classList.toggle("reveal-project",animate===true)
+let selected=files[0], requested=selected, frame=0, phase='', textRun=null
+const still=matchMedia('(prefers-reduced-motion:reduce), (forced-colors:active)')
+function refresh(){
  preview.replaceChildren()
- if(!wide.matches)return
  for(const file of files)file.open=file===selected
+ if(!wide.matches||!selected)return
  const title=document.createElement('h3')
  title.textContent=selected.querySelector('strong').textContent
  preview.append(title,selected.querySelector('.info').cloneNode(true))
 }
+// Keep untyped characters in the layout so lines never rewrap mid-animation.
+function prepareText(panel){
+ panel.classList.add('printing')
+ panel.setAttribute('aria-busy','true')
+ let total=0
+ const parts=Array.from(panel.querySelectorAll('h3,p,a,b,li'),el=>{
+  const chars=Array.from(el.textContent)
+  const start=total
+  total+=chars.length
+  const shown=document.createElement('span'),rest=document.createElement('span')
+  rest.className='untyped'
+  el.replaceChildren(shown,rest)
+  return {el,chars,start,shown,rest,count:-1}
+ })
+ return {panel,parts,total,visible:total}
+}
+function showCharacters(n){
+ textRun.visible=n
+ for(const part of textRun.parts){
+  const {el,chars,start,shown,rest}=part
+  const count=Math.max(0,Math.min(chars.length,n-start))
+  if(part.count===count)continue
+  part.count=count
+  el.classList.toggle('pending',count===0)
+  shown.classList.toggle('typing-head',count>0&&count<chars.length)
+  shown.textContent=chars.slice(0,count).join('')
+  rest.textContent=chars.slice(count).join('')
+ }
+}
+function clearRun(){
+ cancelAnimationFrame(frame)
+ phase=''
+ if(!textRun)return
+ for(const {el,chars} of textRun.parts){
+  el.textContent=chars.join('')
+  el.classList.remove('pending')
+ }
+ textRun.panel.classList.remove('printing')
+ textRun.panel.removeAttribute('aria-busy')
+ textRun=null
+}
+function panelForSelection(){
+ return wide.matches?preview:selected.querySelector('.info')
+}
+function animateText(erase){
+ cancelAnimationFrame(frame)
+ phase=erase?'erase':'type'
+ const from=erase?textRun.visible:0
+ const to=erase?0:textRun.total
+ const duration=erase?Math.max(80,300*from/textRun.total):Math.min(850,Math.max(450,to*2.1))
+ showCharacters(from)
+ const start=performance.now()
+ function draw(now){
+  const t=Math.max(0,Math.min(1,(now-start)/duration))
+  showCharacters(Math.round(from+(to-from)*t))
+  if(t<1)frame=requestAnimationFrame(draw)
+  else if(erase)frame=requestAnimationFrame(()=>switchProject(true))
+  else clearRun()
+ }
+ frame=requestAnimationFrame(draw)
+}
+function switchProject(animate=false){
+ clearRun()
+ const row=requested?.querySelector('summary')
+ const before=row?.getBoundingClientRect().top
+ selected=requested
+ refresh()
+ if(!selected)return
+ if(!wide.matches&&before>=0&&before<innerHeight){
+  const after=row.getBoundingClientRect().top
+  if(after<document.querySelector('nav').offsetHeight)row.scrollIntoView({block:'start'})
+ }
+ if(animate){
+  row.classList.add('picked')
+  textRun=prepareText(panelForSelection())
+  animateText(false)
+ }
+}
 files.forEach((file,i)=>{
  const row=file.querySelector('summary')
  row.addEventListener('click',e=>{
-  if(wide.matches){
-   e.preventDefault()
-   if(selected===file&&file.open)return
-  }
-  selected=file
+  e.preventDefault()
+  if(wide.matches&&file===requested)return
+  requested=!wide.matches&&file===requested?null:file
   for(const other of files)other.querySelector('summary').classList.remove('picked')
-  if(wide.matches||!file.open)row.classList.add('picked')
-  if(wide.matches)refresh(true)
+  if(still.matches){switchProject();return}
+  if(phase==='erase')return
+  if(!selected){switchProject(true);return}
+  if(!textRun)textRun=prepareText(panelForSelection())
+  animateText(true)
  })
  row.addEventListener('keydown',e=>{
   if(!['ArrowUp','ArrowDown'].includes(e.key))return
@@ -306,9 +377,15 @@ files.forEach((file,i)=>{
   if(wide.matches)next.click()
  })
 })
-wide.addEventListener('change',refresh)
+wide.addEventListener('change',()=>{
+ if(wide.matches&&!requested)requested=files[0]
+ switchProject()
+})
+still.addEventListener('change',()=>switchProject())
 function translate(l){
  for(const row of document.querySelectorAll('#work .picked'))row.classList.remove('picked')
+ clearRun()
+ selected=requested
  render(l)
  refresh()
 }
@@ -445,7 +522,7 @@ document.addEventListener('keydown',e=>{
  if(['1','2','3'].includes(e.key)){
   e.preventDefault()
   document.querySelectorAll('nav a')[Number(e.key)].click()
-  if(e.key==='1')selected.querySelector('summary').focus({preventScroll:true})
+  if(e.key==='1')(requested||files[0]).querySelector('summary').focus({preventScroll:true})
  }
 })
 const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit'})
