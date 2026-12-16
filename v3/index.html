@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f3e7">
+<title>Danar — Full Stack Developer · Portfolio Nº 03</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f8f3e7;--ink:#27231e;--red:#a93924;--line:#b6ab99;--soft:#645c50;--mono:'Courier New',monospace;--serif:Georgia,'Times New Roman',serif;scroll-padding-top:24px}
+html[lang=en] [lang=id],html[lang=id] [lang=en]{display:none}
+html{background:#d9d3c6}
+body{margin:30px auto;width:min(1180px,95%);padding:0 clamp(28px,5vw,76px);background:var(--paper);color:var(--ink);box-shadow:0 1px 3px #382f2026,0 16px 38px #382f2024;font:17px/1.55 var(--serif)}
+body:after{content:"";position:fixed;inset:0;z-index:5;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='165' height='165'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.52' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:multiply;opacity:.21}
+::selection{background:#edc493}
+a,button{color:inherit;cursor:pointer;text-decoration:none}
+button{font:inherit;background:none;border:0;padding:8px}
+a:hover,summary:hover,button:hover{color:var(--red)}
+:focus-visible{outline:2px dashed var(--red);outline-offset:4px}
+nav,.folio,footer,.actions,summary,h2{display:flex;align-items:center;gap:22px}
+nav{padding:21px 0 15px;border-bottom:2px solid;font:600 14px Arial,sans-serif}
+.brand{font:italic bold 40px/.98 var(--serif);letter-spacing:-2px;margin-right:auto}
+.brand em,.num,.mark,summary:after{color:var(--red)}
+#lang{border:1px solid var(--ink);padding:6px 10px;font: bold 13px var(--mono)}
+.folio,footer,.num,aside,time,.mark,figcaption,.actions,.info b{font:13px/1.5 var(--mono)}
+.folio,footer{justify-content:space-between}
+.folio{border-bottom:1px solid;padding:8px 0;text-transform:uppercase;letter-spacing:.09em;font-size:12px}
+header{display:grid;grid-template-columns:60% 34%;gap:6%;align-items:center;padding:clamp(54px,6vw,90px) 0}
+.mark{text-transform:uppercase;letter-spacing:.11em;font-weight:bold;display:flex;gap:10px;align-items:center}
+.mark:before{content:"";width:33px;border-bottom:1px solid}
+h1,h2,h3,p,figure{margin:0}
+h1{font:normal clamp(68px,8.65vw,114px)/.91 var(--serif);letter-spacing:-.068em;margin:21px 0 28px}
+h1 em{color:var(--red);position:relative}
+h1 svg{position:absolute;bottom:-.055em;left:3%;width:99%;height:.13em}
+header p{max-width:44ch;font-size:clamp(18px,1.6vw,21px)}
+.actions{margin-top:28px;flex-wrap:wrap;gap:14px 24px;font-weight:bold}
+.btn,.info a,footer a{border-bottom:1px solid;padding:4px 0}
+.primary,.primary:hover{background:var(--ink);color:var(--paper);padding:12px 19px;border:0}
+.primary:hover{background:var(--red)}
+figure{position:relative;transform:rotate(3.5deg);width:90%;justify-self:center;background:#fffdf5;padding:12px 12px 16px;box-shadow:0 1px 3px #382b1340,2px 8px 14px #382b132b}
+figure:before{content:"";position:absolute;z-index:1;top:-15px;left:28%;width:44%;height:35px;background:repeating-linear-gradient(89deg,#dac7a679 0 2px,#e8d8b796 2px 4px),#decea36b;transform:rotate(-10deg);box-shadow:0 1px 2px #47372218;clip-path:polygon(1% 0,100% 0,98% 18%,100% 39%,98% 53%,100% 76%,99% 100%,0 100%,2% 76%,0 59%,2% 37%,0 18%)}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.12) sepia(.12)}
+figcaption{text-align:center;font:italic 21px var(--serif);margin-top:12px}
+.stamp{color:var(--red);position:absolute;width:36%;left:-21%;bottom:3%;transform:rotate(-19deg);mix-blend-mode:multiply}
+section{border-top:3px double var(--ink);padding:24px 0 52px}
+h2{font:normal clamp(34px,4vw,54px)/1.12 var(--serif);letter-spacing:-.05em;gap:12px;margin-bottom:23px}
+h2 small{font:14px var(--mono);color:var(--red);align-self:start;margin-top:4px;letter-spacing:0}
+details,.job{border-top:1px solid var(--line)}
+details:last-child,.job:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+strong,h3{font:normal clamp(22px,2.35vw,32px)/1.16 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
+summary strong{flex:1}
+summary:after{content:'+';font:25px var(--mono)}
+[open] summary:after{content:'−'}
+[open] summary strong{font-style:italic;color:var(--red)}
+aside,time,.job div,footer{color:var(--soft)}
+.info,.job{display:grid;grid-template-columns:1fr 1fr;gap:6%;padding:0 38px 24px}
+.info a{display:inline-block;color:var(--red);margin-top:10px}
+.info ul{margin:8px 0 0;padding-left:20px}
+li::marker{color:var(--red)}
+.job{grid-template-columns:40% 54%;padding:22px 0}
+.job div{font:14px/1.5 Arial,sans-serif}
+h3{color:var(--ink);margin:4px 0 8px}
+#experience>p{margin-top:20px}
+#contact>a{font-size:clamp(17px,3vw,36px);color:var(--red);overflow-wrap:anywhere}
+#contact b{font-weight:400}
+footer{padding:18px 0 25px;border-top:1px solid}
+@media(max-width:800px){
+ body{width:100%;margin:0;padding:0 5%}
+ nav{gap:14px;font-size:13px}
+ h1{font-size:9.3vw}
+ .info{padding-inline:0}
+ aside{display:none}
+}
+@media(max-width:650px){
+ nav{gap:12px;font-size:12px}
+ .brand{font-size:30px}
+ .folio{font-size:10px;gap:4px}
+ .folio .center{display:none}
+ header{grid-template-columns:1fr;gap:48px;padding:40px 0}
+ h1{font-size:16.5vw;margin:16px 0 23px}
+ .mark{font-size:11px}
+ figure{width:min(65%,265px);padding:9px}
+ figcaption{font-size:18px}
+ .actions{gap:16px;font-size:12px}
+ .primary{padding:12px}
+ .info,.job{grid-template-columns:1fr;gap:14px}
+ summary{gap:10px}
+ section{padding:20px 0 36px}
+ footer{gap:8px;font-size:11px}
+}
+@media(max-width:389px){nav{flex-wrap:wrap;gap:7px;font-size:11px}.brand{font-size:24px;letter-spacing:-1px}#lang{padding:6px}}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ details[open] .info{animation:ink .26s ease-out}
+ figure{transition:transform .35s ease}
+ figure:hover{transform:rotate(1deg)}
+}
+@keyframes ink{from{opacity:0;transform:translateY(-4px)}}
+@media print{body,html{background:white;margin:0;padding:0;width:100%;box-shadow:none}body:after,#lang,footer a{display:none}details,.job,figure{break-inside:avoid}}
+</style>
+</head>
+<body id="top">
+<nav><a class="brand" href="#top">Danar<em>.</em></a>
+<a href="#work"><span lang="en">Projects</span><span lang="id">Proyek</span></a><a href="#experience"><span lang="en">Experience</span><span lang="id">Karier</span></a><a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
+<button id="lang" aria-label="Switch language / Ganti bahasa"><span>ID</span></button></nav>
+<div class="folio"><span><span lang="en">Portfolio</span><span lang="id">Portofolio</span> &nbsp; Nº 03</span><span class="center">Surabaya, Indonesia</span><span>2026 &nbsp; ✳</span></div>
+<header><div>
+<div class="mark">Djatu Hamidan Ardiwinanto</div>
+<h1>Full Stack<br><em>Developer.<svg viewBox="0 0 440 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13Q157 -3 436 7 Q240 4 95 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></em></h1>
+<p><span lang="en">I build web applications for sales and inventory, from the database and API to the screens people use every day.</span><span lang="id">Saya membangun aplikasi web untuk penjualan dan persediaan, mulai dari basis data dan API hingga antarmuka yang dipakai sehari-hari.</span></p>
+<div class="actions"><a class="btn primary" href="#work"><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> ↓</a><a class="btn" href="https://storage.danardi.my.id/cv/Djatu_Hamidan_Ardiwinanto_CV_ATS.pdf" target="_blank" rel="noreferrer">CV (PDF) ↗</a></div></div>
+<figure><img src="../assets/me.jpg" alt="Djatu Hamidan Ardiwinanto" fetchpriority="high"><figcaption>Danar, Surabaya</figcaption>
+<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+<defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
+<circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="37" fill="none" stroke="currentColor"/>
+<text font-family="monospace" font-size="11" fill="currentColor"><textPath href="#ring" textLength="275">SURABAYA ✳ INDONESIA ✳ SURABAYA ✳ INDONESIA ✳ </textPath></text>
+<text x="60" y="71" text-anchor="middle" font-family="serif" font-style="italic" font-size="36" fill="currentColor">DA</text></svg></figure>
+</header>
+<main><section id="work"><h2><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> <small>07</small></h2>
+<div class="files">
+<details data-key="custom-query-builder" open><summary><span class="num">01</span><strong>CustomQueryBuilder</strong><aside></aside></summary><div class="info"></div></details>
+<details data-key="investment-monitoring" ><summary><span class="num">02</span><strong>Investment Monitoring &amp; Evaluation</strong><aside></aside></summary><div class="info"></div></details>
+<details data-key="pos-system" ><summary><span class="num">03</span><strong>POS System</strong><aside></aside></summary><div class="info"></div></details>
+<details data-key="library-dashboard" ><summary><span class="num">04</span><strong>Campus Library Visitor Dashboard</strong><aside></aside></summary><div class="info"></div></details>
+<details data-key="employee-recruitment" ><summary><span class="num">05</span><strong>Employee Recruitment DSS</strong><aside></aside></summary><div class="info"></div></details>
+<details data-key="guesthouse-booking" ><summary><span class="num">06</span><strong>Guesthouse Booking System</strong><aside></aside></summary><div class="info"></div></details>
+<details data-key="laptop-purchase" ><summary><span class="num">07</span><strong>Laptop Purchase DSS</strong><aside></aside></summary><div class="info"></div></details>
+</div>
+</section>
+<section id="experience"><h2><span lang="en">Experience</span><span lang="id">Pengalaman</span></h2>
+<article class="job"><div><time><span lang="en">Started Nov 2024</span><span lang="id">Mulai Nov 2024</span></time><h3>Printsoft</h3>Full Stack Web Developer</div><p><span lang="en">Built point-of-sale, order tracking and bookkeeping features. Created a reusable CodeIgniter 3 library for database queries.</span><span lang="id">Mengembangkan fitur kasir, pelacakan pesanan, dan pembukuan serta pustaka kueri untuk CodeIgniter 3.</span></p></article>
+<article class="job"><div><time>2023</time><h3>Gocement</h3>Junior Backend Developer</div><p><span lang="en">Integrated Algolia for product search and Twilio for two-factor authentication.</span><span lang="id">Mengintegrasikan Algolia untuk pencarian produk dan Twilio untuk autentikasi dua faktor.</span></p></article>
+<article class="job"><div><time>2021 – 2022</time><h3>PT Bumi Menara Internusa</h3>Software Developer Intern</div><p><span lang="en">Built investment monitoring and seafood inventory systems with Django.</span><span lang="id">Membangun sistem pemantauan investasi dan persediaan hasil laut dengan Django.</span></p></article>
+<article class="job"><div><time>2020</time><h3>Universitas Dinamika</h3>Database Design Lab Assistant</div><p><span lang="en">Guided students through database design exercises.</span><span lang="id">Mendampingi mahasiswa dalam praktikum perancangan basis data.</span></p></article>
+<p>Universitas Dinamika · <span lang="en">Bachelor’s degree in Information Systems</span><span lang="id">S1 Sistem Informasi</span> · 2018–2022 · <span lang="en">GPA</span><span lang="id">IPK</span> 3.78/4.00</p></section>
+<section id="contact"><h2><span lang="en">Get in touch</span><span lang="id">Hubungi saya</span></h2>
+<a href="mailto:danar.ardiwinanto@gmail.com"><b>danar.ardiwinanto@gmail.com ↗</b></a>
+<div class="actions"><a class="btn" href="https://github.com/danarreichi">GitHub ↗</a><a class="btn" href="https://linkedin.com/in/danar-ardiwinanto">LinkedIn ↗</a><a class="btn" href="https://wa.me/6285156646427">WhatsApp ↗</a></div></section></main>
+<footer>© Djatu Hamidan Ardiwinanto <a href="#top"><span lang="en">Back to top</span><span lang="id">Ke atas</span> ↑</a></footer>
+<script>
+const projects={
+  'custom-query-builder':{
+    en:{overview:'A drop-in, backward-compatible extension of CodeIgniter 3 Query Builder with Laravel-inspired eager loading, aggregate subqueries, WHERE EXISTS / WHERE HAS, chunking, and more.',stack:'PHP, CodeIgniter 3, MySQL, SQLite',role:'Library Designer & Developer',features:['Laravel-inspired eager loading','Aggregate subqueries','WHERE EXISTS / WHERE HAS','Chunking'],highlights:'99 documented public methods and 118 tests across MySQL and SQLite.',links:[{label:'View on GitHub',url:'https://github.com/danarreichi/custom-query-builder'}]},
+    id:{overview:'Ekstensi drop-in dan backward-compatible untuk CodeIgniter 3 Query Builder dengan fitur bergaya Laravel seperti eager loading, aggregate subqueries, WHERE EXISTS / WHERE HAS, chunking, dan lainnya.',stack:'PHP, CodeIgniter 3, MySQL, SQLite',role:'Perancang & Pengembang Library',features:['Eager loading bergaya Laravel','Aggregate subqueries','WHERE EXISTS / WHERE HAS','Chunking'],highlights:'99 public method terdokumentasi dan 118 test untuk MySQL serta SQLite.',links:[{label:'Lihat di GitHub',url:'https://github.com/danarreichi/custom-query-builder'}]}
+  },
+  'pos-system':{
+    en:{overview:'A point-of-sale system for sales and inventory management, built to monitor stock and track inventory history efficiently.',stack:'Laravel 10, MySQL, REST API',features:['Sales management','Inventory management','Stock monitoring','Inventory history'],highlights:'REST API'},
+    id:{overview:'Sistem point-of-sale untuk pengelolaan penjualan dan inventori, dirancang untuk memantau stok dan riwayat inventori secara efisien.',stack:'Laravel 10, MySQL, REST API',features:['Pengelolaan penjualan','Pengelolaan inventori','Pemantauan stok','Riwayat inventori'],highlights:'REST API'}
+  },
+  'library-dashboard':{
+    en:{overview:'Flexible dashboard showing visitor percentages across study programs, lecturers, staff, and external guests.',stack:'Laravel 10, Oracle',features:['Visitor percentage dashboard','Breakdown by study program, lecturers, staff, and external guests'],highlights:'Oracle-backed dashboard'},
+    id:{overview:'Dashboard fleksibel yang menampilkan persentase pengunjung dari program studi, dosen, karyawan, dan tamu eksternal.',stack:'Laravel 10, Oracle',features:['Dashboard persentase pengunjung','Rincian berdasarkan program studi, dosen, karyawan, dan tamu eksternal'],highlights:'Dashboard berbasis Oracle'}
+  },
+  'investment-monitoring':{
+    en:{
+      overview:'A web application built for PT Bumi Menara Internusa to track investment progress and spending against the plan.',
+      stack:'Django, AJAX, MySQL',
+      role:'Application designer and developer',
+      features:['Planned and actual progress by period','Budget overrun alerts','AJAX data refresh'],
+      highlights:'The Hanumm Curve weights each task by its share of the total budget. The app distributes that weight across the scheduled periods, then plots cumulative planned and actual progress.',
+      links:[{label:'Read thesis',url:'https://repository.dinamika.ac.id/id/eprint/6786/'}]
+    },
+    id:{
+      overview:'Aplikasi web untuk PT Bumi Menara Internusa yang memantau progres dan pengeluaran investasi terhadap rencana.',
+      stack:'Django, AJAX, MySQL',
+      role:'Perancang dan pengembang aplikasi',
+      features:['Target dan realisasi progres per periode','Peringatan saat pengeluaran melebihi anggaran','Pembaruan data melalui AJAX'],
+      highlights:'Kurva-S memberi bobot pada setiap pekerjaan berdasarkan porsi anggarannya terhadap total anggaran. Aplikasi membagi bobot itu ke periode yang dijadwalkan, lalu menampilkan target dan realisasi progres secara kumulatif.',
+      links:[{label:'Baca skripsi',url:'https://repository.dinamika.ac.id/id/eprint/6786/'}]
+    }
+  },
+  'employee-recruitment':{
+    en:{overview:'A decision-support system that ranks recruitment recommendations based on selected HR criteria.',stack:'Node.js, AHP, MySQL',features:['HR criteria selection','Recruitment recommendation ranking'],highlights:'AHP-based decision support'},
+    id:{overview:'Sistem pendukung keputusan yang memberi peringkat rekomendasi perekrutan berdasarkan kriteria SDM.',stack:'Node.js, AHP, MySQL',features:['Pemilihan kriteria SDM','Pemeringkatan rekomendasi perekrutan'],highlights:'Sistem pendukung keputusan berbasis AHP'}
+  },
+  'guesthouse-booking':{
+    en:{overview:'Room availability, booking, and post-stay review workflow built with Laravel and MySQL.',stack:'Laravel, MySQL',features:['Room availability','Booking workflow','Post-stay reviews'],highlights:'End-to-end booking workflow'},
+    id:{overview:'Alur ketersediaan kamar, pemesanan, dan ulasan setelah menginap menggunakan Laravel dan MySQL.',stack:'Laravel, MySQL',features:['Ketersediaan kamar','Alur pemesanan','Ulasan setelah menginap'],highlights:'Alur pemesanan end-to-end'}
+  },
+  'laptop-purchase':{
+    en:{overview:'Recommendation system combining AHP and SAW methods to rank laptops from user-selected criteria.',stack:'PHP, AHP + SAW, MySQL',features:['User-selected criteria','AHP and SAW ranking','Laptop recommendations'],highlights:'AHP + SAW decision model'},
+    id:{overview:'Sistem rekomendasi yang menggabungkan metode AHP dan SAW untuk memberi peringkat laptop berdasarkan kriteria pengguna.',stack:'PHP, AHP + SAW, MySQL',features:['Kriteria pilihan pengguna','Pemeringkatan AHP dan SAW','Rekomendasi laptop'],highlights:'Model keputusan AHP + SAW'}
+  }
+};
+
+
+const root=document.documentElement, language=document.querySelector('#lang')
+function render(l){
+  root.lang=l
+  language.querySelector('span').textContent=l==='en'?'ID':'EN'
+  document.querySelectorAll('details').forEach(item=>{
+    const p=projects[item.dataset.key][l]
+    item.querySelector('aside').textContent=p.stack.split(', ').slice(0,2).join(' / ')
+    const left=document.createElement('div'), right=document.createElement('div')
+    const add=(parent,tag,value)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+    add(left,'p',p.overview)
+    for(const link of p.links||[])add(left,'a',link.label+' ↗').href=link.url
+    add(right,'b',p.stack)
+    const list=add(right,'ul','')
+    for(const feature of p.features)add(list,'li',feature)
+    item.querySelector('.info').replaceChildren(left,right)
+  })
+}
+
+
+language.onclick=()=>render(root.lang==='id'?'en':'id')
+render(navigator.language.startsWith('id')?'id':'en')
+</script></body></html>
