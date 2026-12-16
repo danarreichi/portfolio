@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f8f3e7">
-<title>Danar — Full Stack Developer · Portfolio Nº 03</title>
+<title>Danar — Full Stack Developer · Paper Portfolio</title>
 <style>
 *{box-sizing:border-box}
 :root{--paper:#f8f3e7;--ink:#27231e;--red:#a93924;--line:#b6ab99;--soft:#645c50;--mono:'Courier New',monospace;--serif:Georgia,'Times New Roman',serif;scroll-padding-top:24px}
@@ -100,24 +100,100 @@ footer{padding:18px 0 25px;border-top:1px solid}
 }
 @keyframes ink{from{opacity:0;transform:translateY(-4px)}}
 @media print{body,html{background:white;margin:0;padding:0;width:100%;box-shadow:none}body:after,#lang,footer a{display:none}details,.job,figure{break-inside:avoid}}
+/* Cut paper and notebook stock */
+:root{--ink:#222041;--red:#4134bc;--soft:#4a4561;--paper:#fff9eb;--line:#39306042;--serif:Arial,sans-serif;--pink:#ff9bbf;--yellow:#ffdf58;--blue:#433bdb;--tear:polygon(0% 11.0px,0.625% 19.2px,1.25% 20.4px,1.875% 23.8px,2.5% 25.9px,3.125% 21.6px,3.75% 17.3px,4.375% 17.1px,5% 15.8px,5.625% 14.7px,6.25% 16.8px,6.875% 16.1px,7.5% 20.3px,8.125% 19.6px,8.75% 19.1px,9.375% 23.3px,10% 23.4px,10.625% 17.7px,11.25% 16.6px,11.875% 16.8px,12.5% 14.5px,13.125% 8.6px,13.75% 5.3px,14.375% 2.2px,15% 5.7px,15.625% 9.2px,16.25% 13.3px,16.875% 8.5px,17.5% 16.1px,18.125% 11.0px,18.75% 10.9px,19.375% 15.3px,20% 10.4px,20.625% 7.5px,21.25% 12.0px,21.875% 8.0px,22.5% 10.1px,23.125% 14.8px,23.75% 18.2px,24.375% 21.7px,25% 23.5px,25.625% 22.1px,26.25% 21.3px,26.875% 23.3px,27.5% 18.8px,28.125% 17.6px,28.75% 15.7px,29.375% 12.8px,30% 17.1px,30.625% 16.9px,31.25% 18.8px,31.875% 16.2px,32.5% 14.5px,33.125% 19.8px,33.75% 16.7px,34.375% 13.4px,35% 17.7px,35.625% 12.7px,36.25% 6.1px,36.875% 7.9px,37.5% 8.7px,38.125% 6.6px,38.75% 3.2px,39.375% 9.0px,40% 9.0px,40.625% 10.0px,41.25% 13.9px,41.875% 19.3px,42.5% 18.9px,43.125% 14.2px,43.75% 16.5px,44.375% 15.5px,45% 18.0px,45.625% 12.9px,46.25% 17.4px,46.875% 20.3px,47.5% 18.3px,48.125% 18.1px,48.75% 24.9px,49.375% 21.3px,50% 25.6px,50.625% 23.2px,51.25% 23.8px,51.875% 20.7px,52.5% 15.7px,53.125% 11.0px,53.75% 13.8px,54.375% 8.9px,55% 15.0px,55.625% 9.4px,56.25% 8.9px,56.875% 10.9px,57.5% 10.8px,58.125% 10.4px,58.75% 12.2px,59.375% 10.3px,60% 11.1px,60.625% 5.0px,61.25% 6.9px,61.875% 8.8px,62.5% 3.5px,63.125% 5.4px,63.75% 9.9px,64.375% 15.3px,65% 17.7px,65.625% 19.7px,66.25% 20.4px,66.875% 20.1px,67.5% 24.1px,68.125% 18.6px,68.75% 14.6px,69.375% 14.5px,70% 19.6px,70.625% 15.7px,71.25% 21.4px,71.875% 17.6px,72.5% 24.5px,73.125% 19.8px,73.75% 24.8px,74.375% 23.0px,75% 23.7px,75.625% 20.3px,76.25% 11.9px,76.875% 14.4px,77.5% 6.8px,78.125% 8.3px,78.75% 6.3px,79.375% 6.7px,80% 11.6px,80.625% 12.1px,81.25% 9.3px,81.875% 9.2px,82.5% 12.7px,83.125% 10.7px,83.75% 11.9px,84.375% 11.2px,85% 8.8px,85.625% 7.4px,86.25% 7.3px,86.875% 9.8px,87.5% 12.4px,88.125% 13.0px,88.75% 22.6px,89.375% 20.7px,90% 21.5px,90.625% 24.3px,91.25% 19.9px,91.875% 20.0px,92.5% 22.7px,93.125% 14.3px,93.75% 20.6px,94.375% 15.0px,95% 15.9px,95.625% 18.1px,96.25% 20.2px,96.875% 15.8px,97.5% 19.2px,98.125% 15.1px,98.75% 19.5px,99.375% 15.6px,100% 13.8px,100% 100%,0 100%)}
+html{background:var(--paper);overflow-x:clip}
+body{width:100%;margin:0;max-width:none;padding:0;box-shadow:none;background:linear-gradient(#717ec81c 1px,transparent 1px),linear-gradient(90deg,#717ec81c 1px,transparent 1px),var(--paper);background-size:28px 28px;font:16px/1.55 Arial,sans-serif;overflow-x:clip}
+body:after{opacity:.29}
+nav,header,section,footer{--pad:max(6%,(100% - 1100px)/2);padding-inline:var(--pad)}
+nav{border:none;gap:clamp(12px,2.8vw,40px);padding-block:25px;font-weight:700}
+.brand{font:1000 italic 36px/1 Arial,sans-serif;letter-spacing:-3px;transform:rotate(-5deg);color:var(--blue)}
+.brand em{color:#ed5267}
+#lang{border:2px solid;border-radius:50%;width:48px;height:37px;background:var(--yellow);box-shadow:2px 2px var(--ink);transform:rotate(6deg)}
+header{grid-template-columns:58% 35%;gap:7%;padding-block:clamp(56px,6vw,96px) clamp(92px,9vw,144px)}
+.mark{font:700 15px/1.4 var(--mono);color:var(--ink);text-transform:none;letter-spacing:0;display:inline-block;background:var(--pink);padding:5px 14px;transform:rotate(-2deg)}
+.mark:before{display:none}
+h1{font:900 clamp(60px,7.95vw,101px)/1.06 Arial,sans-serif;letter-spacing:-.055em;margin:20px 0 42px}
+h1 em{display:inline-block;color:white;font-style:italic;isolation:isolate;margin-top:.13em;padding:0 .12em .065em;transform:rotate(-3deg);margin-left:-.12em}
+h1 em:before,h1 em:after{content:"";position:absolute;z-index:-1;inset:min(-.215em,-22px) -.14em -.06em -.08em;clip-path:var(--tear);background:var(--blue)}
+h1 em:after{transform:rotate(180deg);inset:.05em -.14em min(-.265em,-24px) -.08em}
+header p{font:500 clamp(16px,1.45vw,19px)/1.55 Arial,sans-serif;max-width:43ch}
+.actions{gap:16px;font:700 15px Arial,sans-serif}
+.btn,#contact .btn{padding:13px 19px;border:2px solid var(--ink);border-radius:30px;box-shadow:3px 3px var(--ink);background:#fffdf7;color:var(--ink)}
+.primary,#contact .btn:first-child{background:var(--yellow)}
+.btn:hover,#contact .btn:hover{transform:translate(2px,2px);background:var(--pink);box-shadow:1px 1px}
+.collage{position:relative;isolation:isolate;transform:rotate(1deg)}
+.collage:before,.collage:after{content:"";position:absolute;inset:-6% -6% -5% -6%;background:var(--yellow);clip-path:var(--tear);transform:rotate(-10deg);z-index:-2}
+.collage:after{background:var(--pink);inset:43% -9% -8% -9%;transform:rotate(172deg);z-index:-1}
+figure{width:98%;margin:auto;padding:12px 12px 15px;transform:rotate(5deg)}
+figure img{filter:saturate(1.1);aspect-ratio:1.08}
+figure:before{background:repeating-linear-gradient(45deg,#ac9affdc 0 7px,#c5baffeb 7px 14px);top:-14px}
+figcaption{font:700 16px var(--mono);transform:rotate(-2deg);margin:15px 0 4px;color:var(--ink)}
+.smile,.spark{position:absolute;width:29%;left:-15%;bottom:1%;transform:rotate(-16deg);filter:drop-shadow(2px 3px 1px #25204645)}
+.spark{width:30%;left:auto;right:-14%;top:-15%;transform:rotate(11deg)}
+section{position:relative;isolation:isolate;border:none;padding-block:54px 92px;--sheet:#d6ceff}
+section:before,section:after{position:absolute;content:"";inset:-45px 0 0;background:var(--sheet);z-index:-1;clip-path:var(--tear)}
+section:before{background:#fff;top:-50px;left:-5px}
+#experience{--sheet:#fff8e6}
+#contact{--sheet:#ffaac9;padding-bottom:60px}
+#contact>a{color:var(--ink)}
+h2{font:900 clamp(36px,4.8vw,62px)/1.05 Arial,sans-serif;letter-spacing:-.065em;margin-bottom:32px}
+h2 small{font:700 16px var(--mono);padding:6px 9px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);color:var(--ink);transform:rotate(9deg)}
+details,details:last-child{background:var(--paper);margin-bottom:11px;border:none;box-shadow:0 3px 0 #35247232}
+summary{padding:20px 24px;gap:18px}
+strong,h3,[open] summary strong{font:800 clamp(20px,2vw,27px)/1.15 Arial,sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.num{font-weight:bold;color:var(--ink);background:var(--pink);padding:4px 8px;transform:rotate(-5deg)}
+details:nth-child(3n+2) .num{background:#94eac0}
+details:nth-child(3n) .num{background:var(--yellow)}
+summary:after{font:bold 26px Arial}
+.info{padding:0 26px 24px 74px}
+.job{padding:26px 0}
+time{display:inline-block;background:var(--yellow);color:var(--ink);padding:1px 6px;margin-bottom:5px}
+footer{background:var(--ink);color:white;border:none}
+@media(max-width:850px){
+ header{grid-template-columns:57% 35%;gap:8%}
+ .actions{font-size:14px;gap:10px}
+ .btn,#contact .btn{padding:11px 14px}
+ figcaption{font-size:13px}
+ .mark{font-size:13px}
+ .info{padding-inline:22px}
+}
+@media(max-width:650px){
+ nav,header,section,footer{--pad:5%}
+ nav{gap:12px;padding-block:20px;flex-wrap:nowrap}
+ .brand{font-size:29px}
+ #lang{width:38px;height:32px;padding:0}
+ header{grid-template-columns:1fr;gap:62px;padding-block:30px 115px}
+ h1 em{margin-top:.26em}h1{font-size:clamp(48px,15.5vw,80px);margin:16px 0 39px}
+ .collage{width:min(71%,305px);justify-self:center}
+ .actions{margin-top:22px;font-size:13px}
+ .mark{font-size:12px}
+ section{padding-block:24px 78px}
+ summary{padding:16px 10px;gap:8px}
+ .num{font-size:12px;padding:3px 5px}
+ .info{padding:0 14px 18px;font-size:15px}
+ h2{font-size:clamp(29px,8.6vw,42px);gap:6px;margin-bottom:22px}
+ h2 small{font-size:12px;padding:4px 6px}
+ footer{font-size:11px}
+}
+@media(max-width:389px){nav{gap:7px}.brand{font-size:23px}nav a:nth-child(3){display:inline}#lang{width:32px}.btn{padding:10px 11px}}
+@media print{body{background:white}section:before,section:after{display:none}h1 em{color:var(--ink)}}
 </style>
 </head>
 <body id="top">
 <nav><a class="brand" href="#top">Danar<em>.</em></a>
 <a href="#work"><span lang="en">Projects</span><span lang="id">Proyek</span></a><a href="#experience"><span lang="en">Experience</span><span lang="id">Karier</span></a><a href="#contact"><span lang="en">Contact</span><span lang="id">Kontak</span></a>
 <button id="lang" aria-label="Switch language / Ganti bahasa"><span>ID</span></button></nav>
-<div class="folio"><span><span lang="en">Portfolio</span><span lang="id">Portofolio</span> &nbsp; Nº 03</span><span class="center">Surabaya, Indonesia</span><span>2026 &nbsp; ✳</span></div>
+
 <header><div>
 <div class="mark">Djatu Hamidan Ardiwinanto</div>
-<h1>Full Stack<br><em>Developer.<svg viewBox="0 0 440 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13Q157 -3 436 7 Q240 4 95 14" fill="none" stroke="currentColor" stroke-width="2"/></svg></em></h1>
+<h1>Full Stack<br><em>Developer.</em></h1>
 <p><span lang="en">I build web applications for sales and inventory, from the database and API to the screens people use every day.</span><span lang="id">Saya membangun aplikasi web untuk penjualan dan persediaan, mulai dari basis data dan API hingga antarmuka yang dipakai sehari-hari.</span></p>
-<div class="actions"><a class="btn primary" href="#work"><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> ↓</a><a class="btn" href="https://storage.danardi.my.id/cv/Djatu_Hamidan_Ardiwinanto_CV_ATS.pdf" target="_blank" rel="noreferrer">CV (PDF) ↗</a></div></div>
-<figure><img src="../assets/me.jpg" alt="Djatu Hamidan Ardiwinanto" fetchpriority="high"><figcaption>Danar, Surabaya</figcaption>
-<svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
-<defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs>
-<circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="37" fill="none" stroke="currentColor"/>
-<text font-family="monospace" font-size="11" fill="currentColor"><textPath href="#ring" textLength="275">SURABAYA ✳ INDONESIA ✳ SURABAYA ✳ INDONESIA ✳ </textPath></text>
-<text x="60" y="71" text-anchor="middle" font-family="serif" font-style="italic" font-size="36" fill="currentColor">DA</text></svg></figure>
+<div class="actions"><a class="btn primary" href="#work"><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> ↓</a><a class="btn" href="https://storage.danardi.my.id/cv/Djatu_Hamidan_Ardiwinanto_CV_ATS.pdf" target="_blank" rel="noreferrer">CV (PDF) ↗︎</a></div></div>
+<div class="collage"><figure><img src="../assets/me.jpg" alt="Djatu Hamidan Ardiwinanto" fetchpriority="high"><figcaption>Danar, Surabaya</figcaption>
+</figure>
+<svg class="smile" aria-hidden="true" viewBox="0 0 104 104"><circle cx="52" cy="52" r="48" fill="#ffdf58" stroke="white" stroke-width="7"/><g fill="#222041"><ellipse cx="36" cy="39" rx="5" ry="11"/><ellipse cx="68" cy="39" rx="5" ry="11"/></g><path d="M23 59 Q52 101 81 59 M19 63l8-8M77 55l8 8" fill="none" stroke="#222041" stroke-width="5" stroke-linecap="round"/></svg>
+<svg class="spark" aria-hidden="true" viewBox="0 0 110 110"><path d="M56 5L65 40 99 24 76 53 105 69 69 69 74 104 52 77 28 100 36 66 4 57 38 46 23 14 49 35Z" fill="#fe7353" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg></div>
 </header>
 <main><section id="work"><h2><span lang="en">Selected projects</span><span lang="id">Proyek pilihan</span> <small>07</small></h2>
 <div class="files">
